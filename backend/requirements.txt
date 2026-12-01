@@ -1,0 +1,40 @@
+# ---- Web framework ----
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+
+# ---- Validation / settings ----
+pydantic[email]>=2.7
+pydantic-settings>=2.3
+
+# ---- Database ----
+SQLAlchemy[asyncio]>=2.0.30
+# required by SQLAlchemy's asyncio bridge
+greenlet>=3.0
+alembic>=1.13
+aiosqlite>=0.20
+asyncpg>=0.29
+
+# ---- Auth ----
+PyJWT>=2.8
+
+# ---- HTTP / retrieval ----
+httpx>=0.27
+beautifulsoup4>=4.12
+numpy>=1.26
+
+# ---- Multi-agent orchestration ----
+langgraph>=0.2.60
+langchain-core>=0.3
+
+# ---- Cache / coordination (optional at runtime) ----
+redis>=5.0
+
+# ---- Export ----
+reportlab>=4.1
+
+# ---- Tests / lint ----
+pytest>=8.2
+pytest-asyncio>=0.23
+anyio>=4.4
+ruff>=0.6

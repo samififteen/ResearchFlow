@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --rule: rgba(26, 24, 21, 0.18);
+}
+
+* {
+  border-color: theme("colors.line.DEFAULT");
+}
+
+html {
+  background-color: theme("colors.paper.DEFAULT");
+}
+
+body {
+  min-height: 100vh;
+  background-color: theme("colors.paper.DEFAULT");
+  color: theme("colors.ink.DEFAULT");
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+
+::selection {
+  background: rgba(140, 42, 26, 0.16);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(26, 24, 21, 0.22);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 24, 21, 0.36);
+}
+
+@layer components {
+  /* A block of text on the page: a rule, not a floating card. */
+  .panel {
+    @apply border border-line bg-paper-card;
+  }
+  .panel-flat {
+    @apply border border-line bg-transparent;
+  }
+  .glass {
+    @apply border border-line bg-paper-card;
+  }
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-4 py-2.5 font-mono text-[11px]
+      uppercase tracking-[0.13em] transition-colors duration-150 focus-visible:outline-none
+      focus-visible:ring-1 focus-visible:ring-ink focus-visible:ring-offset-1
+      focus-visible:ring-offset-paper disabled:cursor-not-allowed disabled:opacity-45;
+  }
+  .btn-primary {
+    @apply btn border-accent bg-accent text-paper hover:bg-accent-deep hover:border-accent-deep;
+  }
+  .btn-secondary {
+    @apply btn border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper;
+  }
+  .btn-ghost {
+    @apply btn border-transparent bg-transparent text-ink-soft hover:border-line hover:bg-transparent hover:text-ink;
+  }
+  .btn-danger {
+    @apply btn border-danger/50 bg-transparent text-danger hover:bg-danger hover:text-paper;
+  }
+
+  .input {
+    @apply w-full border border-line bg-transparent px-3.5 py-2.5 text-sm text-ink
+      placeholder:text-muted/70 transition-colors focus:border-ink focus:outline-none
+      focus:ring-0;
+  }
+  .label {
+    @apply mb-1.5 block font-mono text-[10px] uppercase tracking-[0.18em] text-muted;
+  }
+
+  /* Stamps, not pill badges. */
+  .chip {
+    @apply inline-flex items-center gap-1.5 border border-line px-2 py-0.5 font-mono text-[10px]
+      uppercase tracking-[0.1em] text-ink-soft;
+  }
+  .kpi-value {
+    @apply font-serif text-4xl font-normal tracking-tight text-ink;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 border-l-2 border-transparent px-3 py-2 font-mono text-[11px]
+      uppercase tracking-[0.1em] text-muted transition-colors hover:text-ink;
+  }
+  .nav-link-active {
+    @apply border-l-accent text-ink;
+  }
+  .rule-label {
+    @apply flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em] text-muted;
+  }
+}
+
+/* ---------- report typography: a printed paper ---------- */
+.prose-rf {
+  color: #26221d;
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+.prose-rf h1 {
+  @apply mb-5 mt-2 text-[1.85rem] font-medium leading-tight text-ink;
+}
+.prose-rf h2 {
+  @apply mb-3 mt-10 border-t border-line pt-5 text-[1.3rem] font-medium text-ink;
+}
+.prose-rf h3 {
+  @apply mb-2 mt-7 text-[1.08rem] font-medium text-ink;
+}
+.prose-rf p {
+  @apply mb-4;
+}
+.prose-rf strong {
+  @apply font-semibold text-ink;
+}
+.prose-rf em {
+  @apply italic;
+}
+.prose-rf a {
+  @apply text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent;
+}
+.prose-rf ul {
+  @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-muted;
+}
+.prose-rf ol {
+  @apply mb-4 list-decimal space-y-1.5 pl-5 marker:font-mono marker:text-xs marker:text-muted;
+}
+.prose-rf blockquote {
+  @apply my-5 border-l-2 border-accent pl-4 text-ink-soft italic;
+}
+.prose-rf code {
+  @apply border border-line bg-paper-deep px-1 py-0.5 font-mono text-[0.82em] text-ink;
+}
+.prose-rf pre {
+  @apply mb-4 overflow-x-auto border border-line bg-paper-deep p-4 font-mono text-xs;
+}
+.prose-rf table {
+  @apply mb-5 w-full border-collapse text-[0.92rem];
+}
+.prose-rf th {
+  @apply border-b border-line-strong px-2 py-2 text-left font-mono text-[10px] font-normal uppercase tracking-[0.14em] text-muted;
+}
+.prose-rf td {
+  @apply border-b border-line px-2 py-2 align-top;
+}
+.prose-rf hr {
+  @apply my-8 border-line;
+}
+.prose-rf sup {
+  @apply font-sans text-[0.7em];
+}
+
+.shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(26, 24, 21, 0.03) 0%,
+    rgba(26, 24, 21, 0.08) 40%,
+    rgba(26, 24, 21, 0.03) 80%
+  );
+  background-size: 700px 100%;
+  background-repeat: no-repeat;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Small caps that read like a printed masthead */
+.masthead {
+  font-family: var(--font-display), ui-serif, Georgia, serif;
+  letter-spacing: -0.02em;
+}

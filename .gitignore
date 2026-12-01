@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# databases
+*.db
+*.db-wal
+*.db-shm
+*.sqlite3
+
+# tests & tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage/
+playwright-report/
+test-results/
+
+# logs & os files
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# agent / chat artefacts
+.cloud-attachments/
+.freebuff/
