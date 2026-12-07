@@ -6,6 +6,12 @@ ResearchFlow AI turns one research question into a finished, evidence-backed rep
 
 ---
 
+**Live deployment:** [research-flow-six.vercel.app](https://research-flow-six.vercel.app) · API [researchflow-api.onrender.com](https://researchflow-api.onrender.com/health) · [OpenAPI docs](https://researchflow-api.onrender.com/docs)
+
+The hosted instance currently runs in **demo mode** (deterministic sample sources, clearly labelled) because no provider keys are set on the server; add `OPENAI_API_KEY` and `TAVILY_API_KEY` there to switch it to live research.
+
+---
+
 ## Highlights
 
 - **Real multi-agent pipeline** — LangGraph state machine with parallel research subtasks, a fact-verification pass, a critical-analysis loop, report writing and bounded QA revision cycles.
@@ -233,6 +239,8 @@ python scripts/smoke_pipeline.py --base http://127.0.0.1:8000 --depth quick
 ## Deployment
 
 The full walkthrough — including every environment variable, the free-tier caveats and a troubleshooting table — is in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+- **Live**: frontend at <https://research-flow-six.vercel.app>, backend at <https://researchflow-api.onrender.com> (health: <https://researchflow-api.onrender.com/health>, docs: <https://researchflow-api.onrender.com/docs>). `FRONTEND_ORIGIN` and `CORS_ORIGINS` on Render are set to `https://research-flow-six.vercel.app`, and Vercel's `NEXT_PUBLIC_API_URL` is `https://researchflow-api.onrender.com`.
 
 - **Backend → Render**: apply the root `render.yaml` Blueprint (**New → Blueprint**). It creates a Python web service rooted at `backend` plus a PostgreSQL 16 database, runs `alembic upgrade head` before `uvicorn app.main:app --port $PORT --proxy-headers`, generates `SECRET_KEY` and injects `DATABASE_URL`. Then set `CORS_ORIGINS`, `FRONTEND_ORIGIN`, `BACKEND_ORIGIN`, `OPENAI_API_KEY` and `TAVILY_API_KEY`. Any managed Postgres URL can be pasted as-is: `postgres://` is rewritten to `postgresql+asyncpg://` and a libpq `sslmode` parameter is translated for asyncpg.
 - **Frontend → Vercel**: import the repo, set **Root Directory** to `frontend`, and set `NEXT_PUBLIC_API_URL` to the Render URL. It is inlined at build time, so redeploy after changing it.
