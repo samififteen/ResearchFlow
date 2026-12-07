@@ -1,9 +1,11 @@
+// Vercel manages its own build output; `standalone` is only for the Docker image.
+const isVercel = Boolean(process.env.VERCEL);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // Emits .next/standalone for the container image.
-  output: "standalone",
+  ...(isVercel ? {} : { output: "standalone" }),
   eslint: {
     // Linting runs as its own CI step.
     ignoreDuringBuilds: false,

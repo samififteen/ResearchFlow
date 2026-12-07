@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -43,6 +44,8 @@ class Settings(BaseSettings):
     # ---- Database ----
     database_url: str = "sqlite+aiosqlite:///./researchflow.db"
     db_echo: bool = False
+    # Set from the connection string's ``sslmode`` parameter (managed hosts).
+    db_ssl: bool = False
 
     # ---- Redis (optional) ----
     redis_url: str | None = None
@@ -91,6 +94,35 @@ class Settings(BaseSettings):
     @classmethod
     def _strip(cls, value: str) -> str:
         return value.strip()
+
+    @model_validator(mode="after")
+    def _normalise_database_url(self) -> Settings:
+        """Make managed-host connection strings usable by SQLAlchemy.
+
+        Render (and most managed Postgres providers) hand out ``postgres://``
+        or ``postgresql://`` URLs, sometimes with libpq-only parameters such as
+        ``sslmode``. SQLAlchemy needs the async driver named explicitly, and
+        asyncpg rejects parameters it does not know instead of ignoring them,
+        so the scheme is normalised and the TLS requirement is kept in
+        ``db_ssl`` for the engine to apply.
+        """
+        url = (self.database_url or "").strip()
+        self.database_url = url
+        if not url or url.startswith("sqlite"):
+            return self
+
+        parts = urlsplit(url)
+        if parts.scheme not in {"postgres", "postgresql"} and not parts.scheme.startswith("postgresql+"):
+            return self
+
+        params = parse_qsl(parts.query)
+        sslmode = next((value for key, value in params if key == "sslmode"), None)
+        kept = [(key, value) for key, value in params if key not in {"sslmode", "channel_binding"}]
+        scheme = "postgresql+asyncpg" if parts.scheme in {"postgres", "postgresql"} else parts.scheme
+        self.database_url = urlunsplit((scheme, parts.netloc, parts.path, urlencode(kept), parts.fragment))
+        if sslmode is not None and sslmode not in {"disable", "allow", "prefer"}:
+            self.db_ssl = True
+        return self
 
     @property
     def cors_origin_list(self) -> list[str]:

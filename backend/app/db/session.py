@@ -19,6 +19,9 @@ engine = create_async_engine(
     # SQLite connections are cheap and loop-affine; a pool causes cross-loop
     # reuse errors in tests and worker restarts.
     poolclass=NullPool if settings.is_sqlite else None,
+    # Managed Postgres URLs ask for TLS with ``sslmode``, a libpq parameter
+    # asyncpg does not accept; config strips it and records the intent here.
+    connect_args={"ssl": True} if settings.db_ssl else {},
 )
 
 if settings.is_sqlite:

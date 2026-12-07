@@ -232,9 +232,12 @@ python scripts/smoke_pipeline.py --base http://127.0.0.1:8000 --depth quick
 
 ## Deployment
 
-- **Backend → Render** (or any container host): build `backend/Dockerfile`, set the environment variables from `.env.example`, `SECRET_KEY`, a managed `DATABASE_URL`, and your API keys.
-- **Frontend → Vercel** (or any Node host): root directory `frontend`, build `bun run build`, set `NEXT_PUBLIC_API_URL` to the deployed API URL.
-- **CORS**: set `CORS_ORIGINS` and `FRONTEND_ORIGIN` to the deployed frontend origin.
+The full walkthrough — including every environment variable, the free-tier caveats and a troubleshooting table — is in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+- **Backend → Render**: apply the root `render.yaml` Blueprint (**New → Blueprint**). It creates a Python web service rooted at `backend` plus a PostgreSQL 16 database, runs `alembic upgrade head` before `uvicorn app.main:app --port $PORT --proxy-headers`, generates `SECRET_KEY` and injects `DATABASE_URL`. Then set `CORS_ORIGINS`, `FRONTEND_ORIGIN`, `BACKEND_ORIGIN`, `OPENAI_API_KEY` and `TAVILY_API_KEY`. Any managed Postgres URL can be pasted as-is: `postgres://` is rewritten to `postgresql+asyncpg://` and a libpq `sslmode` parameter is translated for asyncpg.
+- **Frontend → Vercel**: import the repo, set **Root Directory** to `frontend`, and set `NEXT_PUBLIC_API_URL` to the Render URL. It is inlined at build time, so redeploy after changing it.
+- **CORS**: `CORS_ORIGINS` and `FRONTEND_ORIGIN` must match the Vercel origin exactly.
+- **Docker fallback**: `backend/Dockerfile` and `frontend/Dockerfile` remain the self-hosted/Compose path (`docker compose up --build`).
 - **CI/CD**: `.github/workflows/ci.yml` lints, tests, builds, builds both Docker images, runs `pip-audit` and `bun audit`, then deploys on `main` when `RENDER_DEPLOY_HOOK_URL` / `VERCEL_TOKEN` secrets exist.
 
 ---
